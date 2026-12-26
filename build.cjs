@@ -1,0 +1,4 @@
+const path=require('path'),fs=require('fs'),esbuild=require('esbuild');
+const root=__dirname,out=path.join(root,'web-dist');fs.mkdirSync(out,{recursive:true});
+esbuild.buildSync({entryPoints:[path.join(root,'main.tsx')],outfile:path.join(out,'bundle.js'),bundle:true,minify:true,nodePaths:[path.join(root,'node_modules'),...['react','xlsx'].map(p=>path.dirname(path.dirname(require.resolve(p+'/package.json'))))],legalComments:'external',define:{'process.env.NODE_ENV':'"production"'},alias:{'@reusable':path.join(root,'sdk.tsx')},loader:{'.woff': 'dataurl','.woff2':'dataurl'},logLevel:'info'});
+fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PumpLab Portable</title><link rel="stylesheet" href="/bundle.css"></head><body><div id="root"></div><script src="/bundle.js"></script></body></html>');
